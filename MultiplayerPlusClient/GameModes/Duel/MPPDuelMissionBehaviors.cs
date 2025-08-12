@@ -22,7 +22,7 @@ namespace MultiplayerPlusClient.GameModes.Duel
                 return new MissionBehavior[]
                 {
                     MissionLobbyComponent.CreateBehavior(),
-                    new MissionMultiplayerGameModeDuelClient(),
+                    new MPPDuelClient(),
                     new MultiplayerAchievementComponent(),
                     new MultiplayerTimerComponent(),
                     new MultiplayerMissionAgentVisualSpawnComponent(),

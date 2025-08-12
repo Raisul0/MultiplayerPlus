@@ -98,6 +98,10 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\DLL's\ServerDlls\TaleWorlds.Engine.dll</HintPath>
     </Reference>
+    <Reference Include="TaleWorlds.InputSystem, Version=1.0.0.0, Culture=neutral, processorArchitecture=AMD64">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\DLL's\ClientDlls\TaleWorlds.InputSystem.dll</HintPath>
+    </Reference>
     <Reference Include="TaleWorlds.Library, Version=1.0.0.0, Culture=neutral, processorArchitecture=AMD64">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\DLL's\ServerDlls\TaleWorlds.Library.dll</HintPath>
@@ -140,6 +144,9 @@
     <Compile Include="GameModes\Duel\AdimiToolsNotifier.cs" />
     <Compile Include="GameModes\Duel\AdimiToolsTeleportDoors.cs" />
     <Compile Include="GameModes\Duel\AdimiToolsTeleportDoorStandingPoint.cs" />
+    <Compile Include="GameModes\Duel\GameObjects\MPPPlatformTwoVTwo.cs" />
+    <Compile Include="GameModes\Duel\GameObjects\MPPTwoVTwoBStep.cs" />
+    <Compile Include="GameModes\Duel\GameObjects\MPPTwoVTwoAStep.cs" />
     <Compile Include="GameModes\Duel\MPPDuelGameMode.cs" />
     <Compile Include="GameModes\FreeForAll\MPPFreeForAllGameMode.cs" />
     <Compile Include="GameModes\Siege\MPPSiegeGameMode.cs" />
@@ -149,6 +156,8 @@
     <Compile Include="NetworkMessages\FromClient\GetPlayerShouts.cs" />
     <Compile Include="NetworkMessages\FromClient\GetPlayerMatchMVPTaunt.cs" />
     <Compile Include="NetworkMessages\FromClient\StartShout.cs" />
+    <Compile Include="NetworkMessages\FromClient\SetTwoVTwoDuelPlatform.cs" />
+    <Compile Include="NetworkMessages\FromServer\ModifyTwoVTwoDuelPlatform.cs" />
     <Compile Include="NetworkMessages\FromServer\MPPSkirmishWarmupStateChange.cs" />
     <Compile Include="NetworkMessages\FromServer\SetRoundMVPCustomization.cs" />
     <Compile Include="NetworkMessages\FromServer\SetMatchMVPCustomization.cs" />
