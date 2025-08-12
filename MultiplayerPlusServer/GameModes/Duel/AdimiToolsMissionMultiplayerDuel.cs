@@ -1,5 +1,8 @@
 ﻿using AdimiToolsShared;
 using MultiplayerPlusCommon.GameModes.Duel;
+using MultiplayerPlusCommon.GameModes.Duel.GameObjects;
+using MultiplayerPlusCommon.MPPLoadout;
+using MultiplayerPlusCommon.NetworkMessages.FromServer;
 using NetworkMessages.FromClient;
 using NetworkMessages.FromServer;
 using TaleWorlds.Core;
@@ -512,6 +515,9 @@ internal class AdimiToolsMissionMultiplayerDuel : MissionMultiplayerGameModeBase
         _sheetWeaponCheckTimer = new MissionTimer(0.5f);
         InitSpawnedWeapons();
         InitTeleportDoors();
+
+        //Group Fight 2 v 2 Mode Intilization
+        InitTwoVTwoDuel();
     }
 
     public override void OnBehaviorInitialize()
@@ -802,6 +808,13 @@ internal class AdimiToolsMissionMultiplayerDuel : MissionMultiplayerGameModeBase
     protected override void HandleEarlyNewClientAfterLoadingFinished(NetworkCommunicator networkPeer)
     {
         networkPeer.AddComponent<DuelMissionRepresentative>();
+        MPPLoadout.LoadMPPLoadout(networkPeer);
+        if (GameNetwork.IsServer)
+        {
+            GameNetwork.BeginModuleEventAsServer(networkPeer);
+            GameNetwork.WriteMessage(new SetPlayerId(networkPeer.PlayerConnectionInfo.PlayerID.ToString()));
+            GameNetwork.EndModuleEventAsServer();
+        }
     }
 
     private static void RestoreAgent(Agent agent)
@@ -1268,6 +1281,15 @@ internal class AdimiToolsMissionMultiplayerDuel : MissionMultiplayerGameModeBase
                 anvilEntity.CreateAndAddScriptComponent("AdimiToolsDuelFt7Anvil");
                 AdimiToolsConsoleLog.Log("Added ft7 anvil");
             }
+        }
+    }
+
+    private void InitTwoVTwoDuel()
+    {
+        IEnumerable<GameEntity> twoVTwoPlatforms = Mission.Scene.FindEntitiesWithTag("mpp_platform_two_v_two");
+        foreach (var entity in twoVTwoPlatforms)
+        {
+            entity.CreateAndAddScriptComponent("MPPPlatformTwoVTwo");
         }
     }
 

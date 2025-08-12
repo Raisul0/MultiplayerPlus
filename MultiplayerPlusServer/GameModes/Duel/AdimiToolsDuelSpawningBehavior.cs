@@ -1,4 +1,5 @@
 ﻿using AdimiToolsShared;
+using MultiplayerPlusCommon.Constants;
 using MultiplayerPlusCommon.GameModes.Duel;
 using NetworkMessages.FromServer;
 using TaleWorlds.Core;
@@ -252,6 +253,9 @@ internal class AdimiToolsDuelSpawningBehavior : DuelSpawningBehavior
             {
                 _buildAgentData[networkPeer.VirtualPlayer.Id] = agentBuildData;
             }
+
+            MPPlayers.EquipPlayerCustomEquipment(networkPeer.PlayerConnectionInfo.PlayerID.ToString(), mPHeroClassForPeer.StringId, equipment);
+            agentBuildData.Equipment(equipment);
 
             if (GameMode.ShouldSpawnVisualsForServer(networkPeer) && agentBuildData.AgentVisualsIndex == 0)
             {
